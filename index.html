@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staj ve İş İlanı Panosu</title>
+  <script src="form.js" defer></script>
 </head>
 <body>
   <header>
@@ -25,11 +26,65 @@
 
     <section id="basvuru-bolumu">
       <h2>Başvuru</h2>
+      <form id="basvuru">
+        <div>
+          <label for="ad-soyad">Ad soyad (zorunlu)</label>
+          <input id="ad-soyad" name="adSoyad" type="text" required autocomplete="name">
+        </div>
+
+        <div>
+          <label for="eposta">E-posta (zorunlu)</label>
+          <input id="eposta" name="eposta" type="email" required autocomplete="email">
+        </div>
+
+        <div>
+          <label for="telefon">Cep telefonu (zorunlu, 05 ile başlayan 11 rakam)</label>
+          <input
+            id="telefon"
+            name="telefon"
+            type="tel"
+            required
+            pattern="05[0-9]{9}"
+            title="05 ile başlayan 11 haneli cep telefonu numarası girin (ör. 05321234567)"
+            autocomplete="tel"
+          >
+        </div>
+
+        <div>
+          <label for="baglanti">GitHub ya da CV bağlantınız (zorunlu)</label>
+          <input
+            id="baglanti"
+            name="baglanti"
+            type="url"
+            required
+            placeholder="https://github.com/kullanici"
+          >
+        </div>
+
+        <div>
+          <label for="ilgi-alani">İlgilendiğiniz alan (zorunlu)</label>
+          <select id="ilgi-alani" name="ilgiAlani" required>
+            <option value="">Seçiniz</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
+
+        <div>
+          <input id="onay" name="onay" type="checkbox" required>
+          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+        </div>
+
+        <button type="submit">Başvur</button>
+      </form>
+      <p id="basvuru-ileti" role="status"></p>
     </section>
   </main>
 
   <footer>
-    <p>İsmail Zateroğulları &middot; 2026</p>
+    <p>İsmail Zateroğulları · 2026</p>
   </footer>
 </body>
 </html>
