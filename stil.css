@@ -172,3 +172,24 @@ footer {
   color: var(--soluk-metin);
   font-size: 0.9rem;
 }
+.suzgecler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.suzgecler div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input[type="search"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  font: inherit;
+  background-color: var(--yuzey);
+  color: var(--metin);
+}
