@@ -1,12 +1,33 @@
-// app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
+// app.js: ilanlar.json dosyasını okur, süzer, kart üretir ve başvuracaklarım listesini yönetir.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = listeOku();
+
+// localStorage'dan listeyi güvenli şekilde okur (bozuk JSON olursa boş dizi döner).
+function listeOku() {
+  try {
+    const kayitli = localStorage.getItem(ANAHTAR);
+    const veri = kayitli ? JSON.parse(kayitli) : [];
+    return Array.isArray(veri) ? veri.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+function listeKaydet() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +54,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const listede = basvuracaklarim.includes(ilan.id);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.secili = listede;
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -61,10 +89,29 @@ function suz() {
   ciz(sonuc);
 }
 
+// Olay delegasyonu: kartlardaki .basvur düğmelerini tek dinleyiciyle yakalar.
+$("#ilanlar").addEventListener("click", (e) => {
+  const dugme = e.target.closest("button.basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.closest("li.kart").dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((item) => item !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeKaydet();
+  sayaciGuncelle();
+  suz();
+});
+
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
 async function baslat() {
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);

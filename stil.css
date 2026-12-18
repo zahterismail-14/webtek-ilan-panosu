@@ -193,3 +193,41 @@ input[type="search"] {
   background-color: var(--yuzey);
   color: var(--metin);
 }
+.bolum-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-baslik h2 {
+  margin: 0;
+}
+
+#liste-sayisi {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--acik-zemin);
+  border: 1px solid var(--kenarlik);
+  color: var(--ana);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+button.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+button.basvur[data-secili="true"] {
+  background-color: var(--yuzey);
+  color: var(--ana);
+  border: 1px solid var(--ana);
+}
+
+button.basvur[data-secili="true"]:hover {
+  background-color: var(--acik-zemin);
+}
